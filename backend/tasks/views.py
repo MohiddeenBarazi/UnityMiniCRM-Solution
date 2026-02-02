@@ -6,10 +6,10 @@ from rest_framework.authtoken.models import Token
 from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
 from django.db.models import Count, Sum, Q
-from .models import Company, Contact, Deal, Task
+from .models import Company, Contact, Deal, Task, Note
 from .serializers import (
     CompanySerializer, ContactSerializer, DealSerializer,
-    TaskSerializer, UserSerializer
+    TaskSerializer, UserSerializer, NoteSerializer
 )
 
 
@@ -93,5 +93,27 @@ class TaskViewSet(viewsets.ModelViewSet):
     serializer_class = TaskSerializer
     permission_classes = [IsAuthenticated]
 
+    def perform_create(self, serializer):
+        serializer.save(created_by=self.request.user)
+        
+class NoteViewSet(viewsets.ModelViewSet):
+    queryset=Note.objects.all()
+    serializer_class=NoteSerializer
+    permission_classes=[IsAuthenticated]
+    
+    def get_queryset(self):
+        queryset=Note.objects.all()
+        contact_id=self.request.query_params.get('contact_id')
+        deal_id=self.request.query_params.get('deal_id')
+        company_id=self.request.query_params.get('company_id')
+        
+        if contact_id:
+            queryset=queryset.filter(contact_id=contact_id)
+        if deal_id:
+            queryset=queryset.filter(deal_id=deal_id)
+        if company_id:
+            queryset=queryset.filter(company_id=company_id)
+            
+        return queryset
     def perform_create(self, serializer):
         serializer.save(created_by=self.request.user)

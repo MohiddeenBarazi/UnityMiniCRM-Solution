@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
 import { crmService } from '../services/api'
+import NotesTimeline from '../components/NotesTimeline.vue'
 
 const deals = ref([])
 const companies = ref([])
@@ -426,6 +427,9 @@ const getDealColor = (index) => {
                   color="primary"
                   prepend-inner-icon="mdi-calendar"
                 ></v-text-field>
+              </v-col>
+              <v-col cols="12" v-if="editedItem.id">
+                <NotesTimeline :deal-id="editedItem.id" />
               </v-col>
             </v-row>
           </v-container>

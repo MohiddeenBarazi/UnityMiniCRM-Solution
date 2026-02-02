@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from django.contrib.auth.models import User
-from .models import Company, Contact, Deal, Task
+from .models import Company, Contact, Deal, Task, Note
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -68,3 +68,13 @@ class TaskSerializer(serializers.ModelSerializer):
                   'assigned_to_name', 'created_at', 'updated_at', 'created_by',
                   'created_by_name']
         read_only_fields = ['id', 'created_at', 'updated_at', 'created_by']
+
+class NoteSerializer(serializers.ModelSerializer):
+    created_by_name=serializers.CharField(source='created_by.username',read_only=True)
+    class Meta:
+        model = Note
+        fields=[
+            'id', 'content', 'created_at', 'created_by', 'created_by_name',
+            'company', 'contact', 'deal'
+        ]
+        read_only_fields = ['id', 'created_at', 'created_by']

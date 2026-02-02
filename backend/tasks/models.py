@@ -104,3 +104,19 @@ class Task(models.Model):
 
     def __str__(self):
         return self.title
+    
+#added Note Model
+class Note(models.Model):
+    content=models.TextField()
+    created_at=models.DateTimeField(auto_now_add=True)
+    created_by=models.ForeignKey(User, on_delete=models.SET_NULL, null=True,related_name='related_notes')
+        
+    company=models.ForeignKey(Company, on_delete=models.CASCADE, null=True, blank=True, related_name="related_notes")
+    contact=models.ForeignKey(Contact, on_delete=models.CASCADE, null=True, blank=True, related_name="related_notes")
+    deal=models.ForeignKey(Deal, on_delete=models.CASCADE, null=True, blank=True, related_name="related_notes")
+        
+    class Meta:
+        ordering = ['-created_at']
+            
+    def __str__(self):
+        return f"Note by {self.created_by} on {self.created_at}"

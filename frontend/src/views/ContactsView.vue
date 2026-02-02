@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
 import { crmService } from '../services/api'
+import NotesTimeline from '../components/NotesTimeline.vue'
 
 const contacts = ref([])
 const companies = ref([])
@@ -293,6 +294,9 @@ const getAvatarColor = (index) => {
                   hint="Optional: Select a company to link this contact"
                   persistent-hint
                 ></v-select>
+              </v-col>
+              <v-col cols="12" v-if="editedItem.id">
+                <NotesTimeline :contact-id="editedItem.id" />
               </v-col>
             </v-row>
           </v-container>
